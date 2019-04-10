@@ -19,3 +19,14 @@ All Aspects and the container gets serialized using Jackson and stored in a loca
  * ImporterPlugin
  * OptionPageProvider
 
+# Common Components
+ * TableEditor
+ * ContentEditor
+ * Dialogs
+
+# Testing
+milkman uses TestFX for testing.
+
+# Gotchas
+JavaFX uses a lot of weak references. That means, if you dont keep references to e.g. bindings or controllers even (if they are not referred to by e.g. FXML-onActions), they get garbage-collected and the bindings simply dont work.
+You can use `setUserData` in some cases to have a strong reference of the UI element to e.g. the controller, so they both get garbage-collected at the same time.
