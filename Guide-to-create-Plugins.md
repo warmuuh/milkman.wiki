@@ -13,19 +13,34 @@ All Aspects and the container gets serialized using Jackson and stored in a loca
 
 # Extension Points
 
- * RequestTypePlugin
- * RequestAspectsPlugin
- * ContentTypePlugin
- * ImporterPlugin
- * OptionPageProvider
+## RequestAspectsPlugin
+
+A request aspect can add aspects to either a request- or response container as well as according editors (providing the Tab to edit this specific aspect).
+
+## ContentTypePlugin
+
+a content type plugin is used to format and highlight content based on a mime-type.
+
+## RequestTypePlugin
+
+a plugin providing a request type such as HttpRequest, or SQL request or whatever you can think of.
+This plugin has to provide a small editor for basic attributes of the request as well. 
+
+## ImporterPlugin
+
+a plugin that imports things into the current workspace, such as collections, requests, environments.
+
+## OptionPageProvider
+
+a plugin to provide a UI for editing options of a "logical" plugin. The OptionPageBuilder can be used to create common ui.
 
 # Common Components
- * TableEditor
- * ContentEditor
- * Dialogs
+ * TableEditor: a table that might or might not be editable. used for editing headers or environments or such.
+ * ContentEditor: a content editor that supports highlighting and formatting
+ * Dialogs: some common dialogs, such as credentialsInput or StringInput.
 
 # Testing
-milkman uses TestFX for testing.
+milkman uses TestFX for testing. A [sample test](https://github.com/warmuuh/milkman/blob/master/milkman-note/src/test/java/milkman/plugin/note/NotesAspectEditorTest.java) can be seen in the notes plugin.
 
 # Gotchas
 JavaFX uses a lot of weak references. That means, if you dont keep references to e.g. bindings or controllers even (if they are not referred to by e.g. FXML-onActions), they get garbage-collected and the bindings simply dont work.
